@@ -1,17 +1,17 @@
-export function createCamera(canvas, worldWidth) {
-  return {
-    x: 0,
-    y: 0,
-    width: canvas.width,
-    height: canvas.height,
-
-    follow(player) {
-      this.x = player.x + this.width / 2 + player.width / 2;
-
-      // LEFT boundary only
-      if (this.x < 0) this.x = 0;
 
 
+export default class Camera{
+  constructor(){
+    this.x = 0
+    this.y = 0 
+    this.width = 1500
+    this.hieght = 1000
     }
-  };
+    follow(player){
+      this.x = player.x - this.width /2 + player.width;
+
+      if (this.x < 0) this.x = 0;
+      
+      if (this.x >5000) this.x = 5000 
+  }
 }

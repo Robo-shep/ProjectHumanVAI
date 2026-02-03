@@ -1,13 +1,13 @@
 import Player from "./Player";
 // import Platform from "./Platform";
 // import DePlatform from "./DePlatform";
-import { worldWidth , platforms , death } from "./World";
-import { createCamera } from "./Camera";
+import { platforms , death } from "./World";
+import Camera from "./Camera";
 
 export function startGame(ctx, canvas) {
   const gravity = 0.5;
   const player = new Player();
-  const camera = createCamera(canvas , worldWidth)
+  const camera = new Camera();
 
   const keys = {};
 
@@ -42,7 +42,7 @@ export function startGame(ctx, canvas) {
   }
 
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0,0,canvas.width, canvas.height);
 
     platforms.forEach(p => p.draw(ctx,camera.x));
     death.forEach(d =>d.draw(ctx,camera.x));
@@ -53,6 +53,7 @@ export function startGame(ctx, canvas) {
     update();
     draw();
     requestAnimationFrame(gameLoop);
+    camera.follow(player);
   }
 
   gameLoop();
